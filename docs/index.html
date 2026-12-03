@@ -14,6 +14,9 @@ button{font:inherit;padding:4px 12px;margin:0 4px 8px 0;cursor:pointer}
 button[aria-pressed=true]{font-weight:700;text-decoration:underline}
 .pq{color:#1a7f37;font-weight:700}.classical{color:#9a6700;font-weight:700}.not_measured{opacity:.6}
 small,.meta{opacity:.75}
+.site{display:flex;align-items:center;gap:10px}
+.site img,.noicon{width:28px;height:28px;flex:none;border-radius:6px;background:#fff;padding:2px;box-sizing:border-box}
+.noicon{display:flex;align-items:center;justify-content:center;color:#333;font-weight:700}
 </style>
 </head>
 <body>
@@ -34,6 +37,7 @@ small,.meta{opacity:.75}
 <li><b>Not measured</b> means the connection failed from the test machine. It says nothing about the site.</li>
 <li>The certificate column is separate: certificates listed as RSA or ECC are not post-quantum.</li>
 </ul>
+<p><small>Site icons belong to their owners and are shown only to identify each site.</small></p>
 <p><a href="https://github.com/alan-veras/pqc-brasil">Source, method and requests to add or remove a site</a></p>
 <script>
 const labels={pq:"Post-quantum",classical:"Classical",not_measured:"Not measured"};
@@ -45,8 +49,11 @@ fetch("data/latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.
     const n=s=>list.filter(r=>r.status===s).length;
     document.getElementById("summary").textContent=`${n("pq")} post-quantum, ${n("classical")} classical, ${n("not_measured")} not measured, of ${list.length} sites.`;
     document.getElementById("rows").replaceChildren(...list.map(r=>{
-      const tr=document.createElement("tr"),site=el("td",r.name);
-      site.append(document.createElement("br"),el("small",r.host));
+      const tr=document.createElement("tr"),site=el("td",""),box=el("div","","site"),text=el("div",r.name),img=el("img","");
+      img.alt="";img.src=`icons/${encodeURIComponent(r.host)}.png`;
+      img.onerror=()=>img.replaceWith(el("span",r.name.charAt(0),"noicon"));
+      text.append(document.createElement("br"),el("small",r.host));
+      box.append(img,text);site.append(box);
       tr.append(site,el("td",labels[r.status],r.status),el("td",r.group||"-"),el("td",r.tls||"-"),el("td",r.cert||"-"));
       return tr}));
     for(const b of document.getElementById("filters").children)b.setAttribute("aria-pressed",b.textContent===cat);
