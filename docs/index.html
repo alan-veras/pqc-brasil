@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum TLS in Brazil</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #8884}
+.wrap{overflow-x:auto}
+button{font:inherit;padding:4px 12px;margin:0 4px 8px 0;cursor:pointer}
+button[aria-pressed=true]{font-weight:700;text-decoration:underline}
+.pq{color:#1a7f37;font-weight:700}.classical{color:#9a6700;font-weight:700}.not_measured{opacity:.6}
+small,.meta{opacity:.75}
+</style>
+</head>
+<body>
+<h1>Post-quantum TLS in Brazil</h1>
+<p>Do Brazilian bank, university and government sites already negotiate a post-quantum key exchange (<code>X25519MLKEM768</code>) when the client offers it?</p>
+<p class="meta" id="meta">Loading…</p>
+<p id="summary"></p>
+<div id="filters"></div>
+<div class="wrap"><table>
+<thead><tr><th>Site</th><th>Key exchange</th><th>Group</th><th>TLS</th><th>Certificate</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<h2>How to read this</h2>
+<ul>
+<li>One TLS handshake with the host listed. Apps, logged-in areas and other subdomains are not tested.</li>
+<li>The answer may come from a CDN, not from the organisation's own servers, and may differ by region.</li>
+<li><b>Classical</b> does not mean the site is broken or unsafe today. It means this handshake did not use a post-quantum group.</li>
+<li><b>Not measured</b> means the connection failed from the test machine. It says nothing about the site.</li>
+<li>The certificate column is separate: certificates listed as RSA or ECC are not post-quantum.</li>
+</ul>
+<p><a href="https://github.com/alan-veras/pqc-brasil">Source, method and requests to add or remove a site</a></p>
+<script>
+const labels={pq:"Post-quantum",classical:"Classical",not_measured:"Not measured"};
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+fetch("data/latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  document.getElementById("meta").textContent=`Measured ${d.date.replace("T"," ").replace("Z"," UTC")} from ${d.origin}, ${d.openssl}.`;
+  const show=cat=>{
+    const list=d.results.filter(r=>cat==="All"||r.category===cat);
+    const n=s=>list.filter(r=>r.status===s).length;
+    document.getElementById("summary").textContent=`${n("pq")} post-quantum, ${n("classical")} classical, ${n("not_measured")} not measured, of ${list.length} sites.`;
+    document.getElementById("rows").replaceChildren(...list.map(r=>{
+      const tr=document.createElement("tr"),site=el("td",r.name);
+      site.append(document.createElement("br"),el("small",r.host));
+      tr.append(site,el("td",labels[r.status],r.status),el("td",r.group||"-"),el("td",r.tls||"-"),el("td",r.cert||"-"));
+      return tr}));
+    for(const b of document.getElementById("filters").children)b.setAttribute("aria-pressed",b.textContent===cat);
+  };
+  for(const c of ["All",...new Set(d.results.map(r=>r.category))]){
+    const b=el("button",c);b.onclick=()=>show(c);document.getElementById("filters").append(b)}
+  show("All");
+}).catch(()=>{document.getElementById("meta").textContent="Could not load the data."});
+</script>
+</body>
+</html>

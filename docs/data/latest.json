@@ -1,0 +1,368 @@
+{
+  "date": "2026-12-03T15:15:56Z",
+  "openssl": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)",
+  "groups": "X25519MLKEM768:X25519:P-256:P-384",
+  "origin": "local machine",
+  "results": [
+    {
+      "category": "Banks",
+      "name": "Itaú",
+      "host": "www.itau.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Banks",
+      "name": "Banco do Brasil",
+      "host": "www.bb.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Bradesco",
+      "host": "www.bradesco.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Caixa",
+      "host": "www.caixa.gov.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Santander",
+      "host": "www.santander.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Banks",
+      "name": "Nubank",
+      "host": "nubank.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Inter",
+      "host": "www.inter.co",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "BTG Pactual",
+      "host": "www.btgpactual.com",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Banks",
+      "name": "C6 Bank",
+      "host": "www.c6bank.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Sicoob",
+      "host": "www.sicoob.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Sicredi",
+      "host": "www.sicredi.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Banks",
+      "name": "Banrisul",
+      "host": "www.banrisul.com.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "ECDH, prime256v1",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Banco do Nordeste",
+      "host": "www.bnb.gov.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "ECDH, prime256v1",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "BRB",
+      "host": "www.brb.com.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "ECDH, prime256v1",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Safra",
+      "host": "www.safra.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Banks",
+      "name": "Banpará",
+      "host": "www.banpara.b.br",
+      "status": "classical",
+      "tls": "TLSv1.2",
+      "group": "ECDH, secp384r1",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Banese",
+      "host": "www.banese.com.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "X25519",
+      "cert": "RSA 3072"
+    },
+    {
+      "category": "Banks",
+      "name": "PicPay",
+      "host": "picpay.com",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Mercado Pago",
+      "host": "www.mercadopago.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "PagBank",
+      "host": "pagbank.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Banks",
+      "name": "Neon",
+      "host": "www.neon.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "Banco PAN",
+      "host": "www.bancopan.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Banks",
+      "name": "banco BV",
+      "host": "www.bv.com.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "UFC",
+      "host": "www.ufc.br",
+      "status": "not_measured",
+      "tls": "",
+      "group": "",
+      "cert": ""
+    },
+    {
+      "category": "Universities",
+      "name": "UFC Russas campus",
+      "host": "russas.ufc.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "UFC SIGAA",
+      "host": "si3.ufc.br",
+      "status": "classical",
+      "tls": "TLSv1.2",
+      "group": "ECDH, prime256v1",
+      "cert": "RSA 4096"
+    },
+    {
+      "category": "Universities",
+      "name": "UFRN",
+      "host": "www.ufrn.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "X25519",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "UFRN SIGAA",
+      "host": "sigaa.ufrn.br",
+      "status": "not_measured",
+      "tls": "",
+      "group": "",
+      "cert": ""
+    },
+    {
+      "category": "Universities",
+      "name": "UECE",
+      "host": "www.uece.br",
+      "status": "classical",
+      "tls": "TLSv1.2",
+      "group": "ECDH, prime256v1",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "IFCE",
+      "host": "ifce.edu.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "UFCA",
+      "host": "www.ufca.edu.br",
+      "status": "classical",
+      "tls": "TLSv1.2",
+      "group": "X25519",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "Unilab",
+      "host": "www.unilab.edu.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "USP",
+      "host": "www.usp.br",
+      "status": "classical",
+      "tls": "TLSv1.2",
+      "group": "X25519",
+      "cert": "RSA 4096"
+    },
+    {
+      "category": "Universities",
+      "name": "Unicamp",
+      "host": "www.unicamp.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "UFMG",
+      "host": "ufmg.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "X25519",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Universities",
+      "name": "UFRJ",
+      "host": "ufrj.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 4096"
+    },
+    {
+      "category": "Universities",
+      "name": "UFPE",
+      "host": "www.ufpe.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "ECC P-256"
+    },
+    {
+      "category": "Universities",
+      "name": "UnB",
+      "host": "www.unb.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 4096"
+    },
+    {
+      "category": "Government",
+      "name": "gov.br",
+      "host": "www.gov.br",
+      "status": "classical",
+      "tls": "TLSv1.3",
+      "group": "ECDH, prime256v1",
+      "cert": "RSA 2048"
+    },
+    {
+      "category": "Government",
+      "name": "Banco Central",
+      "host": "www.bcb.gov.br",
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
+    }
+  ]
+}
