@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [sites.csv, scripts/**, docs/index.html, .github/workflows/check.yml]
+    paths: [sites.csv, scripts/**, docs/index.html, docs/favicon.svg, .github/workflows/check.yml]
 permissions:
   contents: write
   pages: write
