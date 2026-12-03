@@ -7,16 +7,18 @@
 <style>
 :root{color-scheme:light dark}
 body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:24px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:8px;border-bottom:1px solid #8884}
-.wrap{overflow-x:auto}
 button{font:inherit;padding:4px 12px;margin:0 4px 8px 0;cursor:pointer}
 button[aria-pressed=true]{font-weight:700;text-decoration:underline}
-.pq{color:#1a7f37;font-weight:700}.classical{color:#9a6700;font-weight:700}.not_measured{opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:3px solid #8884;border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card.pq{border-color:#1a7f37}.card.classical{border-color:#d29922}.card.not_measured{opacity:.6}
+.card img,.noicon{width:96px;height:96px;border-radius:16px;background:#fff;padding:10px;box-sizing:border-box;object-fit:contain}
+.card img[src*="brb"]{background:#1f4e99}
+.noicon{display:flex;align-items:center;justify-content:center;color:#333;font-size:44px;font-weight:700}
+.badge{border-radius:99px;padding:2px 10px;font-size:14px;font-weight:700;color:#fff;background:#777}
+.pq .badge{background:#1a7f37}.classical .badge{background:#9a6700}
+details{font-size:13px;word-break:break-all}summary{cursor:pointer;opacity:.75}
 small,.meta{opacity:.75}
-.site{display:flex;align-items:center;gap:10px}
-.site img,.noicon{width:28px;height:28px;flex:none;border-radius:6px;background:#fff;padding:2px;box-sizing:border-box}
-.noicon{display:flex;align-items:center;justify-content:center;color:#333;font-weight:700}
 </style>
 </head>
 <body>
@@ -25,17 +27,14 @@ small,.meta{opacity:.75}
 <p class="meta" id="meta">Loading…</p>
 <p id="summary"></p>
 <div id="filters"></div>
-<div class="wrap"><table>
-<thead><tr><th>Site</th><th>Key exchange</th><th>Group</th><th>TLS</th><th>Certificate</th></tr></thead>
-<tbody id="rows"></tbody>
-</table></div>
+<div class="grid" id="rows"></div>
 <h2>How to read this</h2>
 <ul>
 <li>One TLS handshake with the host listed. Apps, logged-in areas and other subdomains are not tested.</li>
 <li>The answer may come from a CDN, not from the organisation's own servers, and may differ by region.</li>
 <li><b>Classical</b> does not mean the site is broken or unsafe today. It means this handshake did not use a post-quantum group.</li>
 <li><b>Not measured</b> means the connection failed from the test machine. It says nothing about the site.</li>
-<li>The certificate column is separate: certificates listed as RSA or ECC are not post-quantum.</li>
+<li>Certificates (under Details) are separate: those listed as RSA or ECC are not post-quantum.</li>
 </ul>
 <p><small>Site icons belong to their owners and are shown only to identify each site.</small></p>
 <p><a href="https://github.com/alan-veras/pqc-brasil">Source, method and requests to add or remove a site</a></p>
@@ -49,13 +48,12 @@ fetch("data/latest.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.
     const n=s=>list.filter(r=>r.status===s).length;
     document.getElementById("summary").textContent=`${n("pq")} post-quantum, ${n("classical")} classical, ${n("not_measured")} not measured, of ${list.length} sites.`;
     document.getElementById("rows").replaceChildren(...list.map(r=>{
-      const tr=document.createElement("tr"),site=el("td",""),box=el("div","","site"),text=el("div",r.name),img=el("img","");
-      img.alt="";img.src=`icons/${encodeURIComponent(r.host)}.png`;
+      const card=el("div","",`card ${r.status}`),img=el("img",""),more=el("details","");
+      img.alt="";img.loading="lazy";img.src=`icons/${encodeURIComponent(r.host)}.png`;
       img.onerror=()=>img.replaceWith(el("span",r.name.charAt(0),"noicon"));
-      text.append(document.createElement("br"),el("small",r.host));
-      box.append(img,text);site.append(box);
-      tr.append(site,el("td",labels[r.status],r.status),el("td",r.group||"-"),el("td",r.tls||"-"),el("td",r.cert||"-"));
-      return tr}));
+      more.append(el("summary","Details"),el("div",r.host),el("div",r.group||"No group"),el("div",[r.tls,r.cert].filter(Boolean).join(", ")));
+      card.append(img,el("strong",r.name),el("span",labels[r.status],"badge"),more);
+      return card}));
     for(const b of document.getElementById("filters").children)b.setAttribute("aria-pressed",b.textContent===cat);
   };
   for(const c of ["All",...new Set(d.results.map(r=>r.category))]){
