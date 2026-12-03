@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-03T15:15:56Z",
-  "openssl": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)",
+  "date": "2026-12-03T15:18:15Z",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
   "groups": "X25519MLKEM768:X25519:P-256:P-384",
-  "origin": "local machine",
+  "origin": "a GitHub Actions runner",
   "results": [
     {
       "category": "Banks",
@@ -152,10 +152,10 @@
       "category": "Banks",
       "name": "Banese",
       "host": "www.banese.com.br",
-      "status": "classical",
-      "tls": "TLSv1.3",
-      "group": "X25519",
-      "cert": "RSA 3072"
+      "status": "not_measured",
+      "tls": "",
+      "group": "",
+      "cert": ""
     },
     {
       "category": "Banks",
@@ -215,10 +215,10 @@
       "category": "Universities",
       "name": "UFC",
       "host": "www.ufc.br",
-      "status": "not_measured",
-      "tls": "",
-      "group": "",
-      "cert": ""
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
     },
     {
       "category": "Universities",
@@ -251,10 +251,10 @@
       "category": "Universities",
       "name": "UFRN SIGAA",
       "host": "sigaa.ufrn.br",
-      "status": "not_measured",
-      "tls": "",
-      "group": "",
-      "cert": ""
+      "status": "pq",
+      "tls": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "cert": "RSA 2048"
     },
     {
       "category": "Universities",
@@ -332,10 +332,10 @@
       "category": "Universities",
       "name": "UFPE",
       "host": "www.ufpe.br",
-      "status": "pq",
-      "tls": "TLSv1.3",
-      "group": "X25519MLKEM768",
-      "cert": "ECC P-256"
+      "status": "not_measured",
+      "tls": "",
+      "group": "",
+      "cert": ""
     },
     {
       "category": "Universities",
